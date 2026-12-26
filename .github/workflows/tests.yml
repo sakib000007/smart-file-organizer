@@ -1,15 +1,29 @@
 name: Tests
+
 on: [push, pull_request]
+
+permissions:
+  contents: read
+
 jobs:
   test:
+    name: test (${{ matrix.os }})
     strategy:
+      fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
-        python: ["3.10", "3.12"]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v6
+      - name: Set up Python 3.10
+        uses: actions/setup-python@v6
         with:
-          python-version: ${{ matrix.python }}
-      - run: python -m unittest discover -s tests -v
+          python-version: "3.10"
+      - name: Test Python 3.10
+        run: python -m unittest discover -s tests -v
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Test Python 3.12
+        run: python -m unittest discover -s tests -v
