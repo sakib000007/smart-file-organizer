@@ -1,6 +1,6 @@
 [project]
 name = "smart-file-organizer"
-version = "1.0.0"
+version = "1.0.1"
 description = "Preview-first Python file organizer, batch renamer and duplicate reporter"
 requires-python = ">=3.10"
 license = "MIT"
